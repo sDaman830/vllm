@@ -517,6 +517,10 @@ VLM_TEST_SETTINGS = {
         max_model_len=4096,
         use_tokenizer_eos=True,
         patch_hf_runner=model_utils.internvl_patch_hf_runner,
+        # FIXME: Old remote-code checkpoints fail with Transformers v5
+        # meta init (Tensor.item() on meta tensors). See vllm#38425.
+        marks=[pytest.mark.skip("Old remote-code checkpoints fail with "
+                                "Transformers v5 meta init (vllm#38425)")],
     ),
     "intern_vl-video": VLMTestInfo(
         models=[
@@ -944,6 +948,10 @@ VLM_TEST_SETTINGS = {
             )
             for inp in custom_inputs.different_patch_input_cases_internvl()
         ],
+        # FIXME: Old remote-code checkpoints fail with Transformers v5
+        # meta init (Tensor.item() on meta tensors). See vllm#38425.
+        marks=[pytest.mark.skip("Old remote-code checkpoints fail with "
+                                "Transformers v5 meta init (vllm#38425)")],
     ),
     "llava_onevision-multiple-images": VLMTestInfo(
         models=["llava-hf/llava-onevision-qwen2-0.5b-ov-hf"],
